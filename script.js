@@ -477,27 +477,23 @@ function filtrarCategoria(categoria, botaoClicado) {
 function renderizarRecipientes() {
     const div = document.getElementById('opcoes-recipiente');
 
-    div.innerHTML = recipientes.map(rec => {
-        const textoPreco = rec.precoExtra > 0 ? `+ ${formatarMoeda(rec.precoExtra)}` : 'Incluso';
-        return `
-            <label class="opcao">
-                <input type="radio" name="escolha-recipiente" value="${rec.precoExtra}"
-                       data-capacidade="${rec.capacidade}" data-nome="${rec.nome}"
-                       onchange="trocarRecipiente()">
-                <span class="opcao-esq">
-                    <span class="opcao-icone">${rec.icone}</span>
-                    <span>
-                        <span class="opcao-nome">${rec.nome}</span>
-                        <span class="opcao-info">Cabe até ${rec.capacidade} espaços</span>
-                    </span>
+    div.innerHTML = recipientes.map(rec => `
+        <label class="opcao">
+            <input type="radio" name="escolha-recipiente" value="${rec.precoExtra}"
+                   data-capacidade="${rec.capacidade}" data-nome="${rec.nome}"
+                   onchange="trocarRecipiente()">
+            <span class="opcao-esq">
+                <span class="opcao-icone">${rec.icone}</span>
+                <span>
+                    <span class="opcao-nome">${rec.nome}</span>
+                    <span class="opcao-info">Capacidade para até ${rec.capacidade} espaços</span>
                 </span>
-                <span class="opcao-dir">
-                    <span class="opcao-preco">${textoPreco}</span>
-                    <span class="opcao-check">✓</span>
-                </span>
-            </label>
-        `;
-    }).join('');
+            </span>
+            <span class="opcao-dir">
+                <span class="opcao-check">✓</span>
+            </span>
+        </label>
+    `).join('');
 }
 
 function renderizarItensAvulsos() {
@@ -516,7 +512,6 @@ function renderizarItensAvulsos() {
                 </span>
             </span>
             <span class="opcao-dir">
-                <span class="opcao-preco">${formatarMoeda(item.preco)}</span>
                 <span class="opcao-check">✓</span>
             </span>
         </label>
@@ -527,9 +522,8 @@ function renderizarItensAvulsos() {
 // 2.5 REGRAS DE NEGÓCIO (LIMITES FÍSICOS)
 // ==========================================
 function trocarRecipiente() {
-    // Ao trocar a base, desmarca os itens por segurança e recalcula
     document.querySelectorAll('.item-extra-check').forEach(box => box.checked = false);
-    calcularTotal();
+    atualizarStatusBarra();
     atualizarMedidor();
 }
 
@@ -549,11 +543,11 @@ function validarEspaco(checkboxClicado) {
     });
 
     if (espacoOcupado > capacidadeMaxima) {
-        alert(`Limite atingido! A base escolhida comporta apenas ${capacidadeMaxima} espaços. Você já preencheu tudo!`);
+        alert(`Limite atingido! A base escolhida comporta apenas ${capacidadeMaxima} espaços.`);
         checkboxClicado.checked = false;
     }
 
-    calcularTotal();
+    atualizarStatusBarra();
     atualizarMedidor();
 }
 
@@ -579,6 +573,22 @@ function atualizarMedidor() {
     barra.style.width = `${Math.min(100, (ocupado / capacidade) * 100)}%`;
 }
 
+function atualizarStatusBarra() {
+    const contador = document.getElementById('contador-itens-barra');
+    if (!contador) return;
+
+    const recipiente = document.querySelector('input[name="escolha-recipiente"]:checked');
+    const qtdItens = document.querySelectorAll('.item-extra-check:checked').length;
+
+    if (!recipiente) {
+        contador.innerText = "Escolha a base para começar";
+    } else if (qtdItens === 0) {
+        contador.innerText = `${recipiente.getAttribute('data-nome')} • 0 itens`;
+    } else {
+        contador.innerText = `${recipiente.getAttribute('data-nome')} • ${qtdItens} ${qtdItens === 1 ? 'item' : 'itens'}`;
+    }
+}
+
 // ==========================================
 // 3. NAVEGAÇÃO E ANIMAÇÕES
 // ==========================================
@@ -602,13 +612,12 @@ function mudarAba(abaDestino) {
         botoes[1].classList.add('aba-ativa');
         barra.classList.remove('barra-oculta');
         document.body.classList.add('com-barra');
+        atualizarStatusBarra();
     }
 
-    calcularTotal();
     ativarAnimacoes();
 }
 
-// Efeito de aparecer suavemente ao rolar a página
 function ativarAnimacoes() {
     const elementos = document.querySelectorAll('.reveal:not(.visivel)');
 
@@ -633,26 +642,72 @@ function ativarAnimacoes() {
 }
 
 // ==========================================
-// 4. A CALCULADORA INTELIGENTE
+// 4. CÁLCULO OCULTO E MODAL DE RESUMO
 // ==========================================
-function calcularTotal() {
+function obterValorTotalNumerico() {
     let total = 0;
-    const secaoMontar = document.getElementById('secao-montar');
+    const recipienteEscolhido = document.querySelector('input[name="escolha-recipiente"]:checked');
 
-    if (secaoMontar.style.display === 'block') {
-        const recipienteEscolhido = document.querySelector('input[name="escolha-recipiente"]:checked');
-        
-        if (recipienteEscolhido) {
-            total += configuracoes.taxas.montagemPersonalizada;
-            total += parseFloat(recipienteEscolhido.value);
-        }
-
-        document.querySelectorAll('.item-extra-check:checked').forEach(item => {
-            total += parseFloat(item.value);
-        });
+    if (recipienteEscolhido) {
+        total += configuracoes.taxas.montagemPersonalizada;
+        total += parseFloat(recipienteEscolhido.value);
     }
 
-    document.getElementById('valor-total').innerText = formatarMoeda(total);
+    document.querySelectorAll('.item-extra-check:checked').forEach(item => {
+        total += parseFloat(item.value);
+    });
+
+    return total;
+}
+
+function abrirResumoPedido() {
+    const recipiente = document.querySelector('input[name="escolha-recipiente"]:checked');
+    if (!recipiente) {
+        alert("Por favor, escolha a base da sua cesta no Passo 1!");
+        return;
+    }
+
+    const itensMarcados = document.querySelectorAll('.item-extra-check:checked');
+    if (itensMarcados.length === 0) {
+        alert("Por favor, selecione pelo menos uma delícia no Passo 2!");
+        return;
+    }
+
+    const nomeRecipiente = recipiente.getAttribute('data-nome');
+    const itensHTML = Array.from(itensMarcados)
+        .map(item => `<li>${item.getAttribute('data-nome')}</li>`)
+        .join('');
+
+    const cartinha = document.querySelector('textarea').value.trim();
+    const cartinhaHTML = cartinha !== ""
+        ? `<div class="resumo-cartinha"><strong>Mensagem da cartinha:</strong><p>"${cartinha}"</p></div>`
+        : '';
+
+    document.getElementById('resumo-detalhes').innerHTML = `
+        <div class="resumo-bloco">
+            <strong>Base escolhida:</strong>
+            <p>${nomeRecipiente}</p>
+        </div>
+        <div class="resumo-bloco">
+            <strong>Itens selecionados (${itensMarcados.length}):</strong>
+            <ul>${itensHTML}</ul>
+        </div>
+        ${cartinhaHTML}
+    `;
+
+    const total = obterValorTotalNumerico();
+    document.getElementById('modal-valor-total').innerText = formatarMoeda(total);
+    document.getElementById('modal-resumo').style.display = 'flex';
+}
+
+function fecharResumoPedido() {
+    document.getElementById('modal-resumo').style.display = 'none';
+}
+
+function fecharResumoFora(event) {
+    if (event.target.id === 'modal-resumo') {
+        fecharResumoPedido();
+    }
 }
 
 // ==========================================
@@ -668,24 +723,10 @@ function pedirCestaPronta(nome, preco) {
 }
 
 function enviarPedidoPersonalizado() {
-    const secaoMontar = document.getElementById('secao-montar');
-
-    if (secaoMontar.style.display === 'none') {
-        alert("Para comprar uma cesta pronta, clique no botão 'Comprar +' no cartão dela!");
-        return;
-    }
-
     const recipiente = document.querySelector('input[name="escolha-recipiente"]:checked');
-    if (!recipiente) {
-        alert("Por favor, escolha a base no Passo 1!");
-        return;
-    }
-
     const itensMarcados = document.querySelectorAll('.item-extra-check:checked');
-    if (itensMarcados.length === 0) {
-        alert("Por favor, escolha pelo menos um item no Passo 2!");
-        return;
-    }
+
+    if (!recipiente || itensMarcados.length === 0) return;
 
     const nomeRecipiente = recipiente.getAttribute('data-nome');
     const listaItens = [];
@@ -694,19 +735,19 @@ function enviarPedidoPersonalizado() {
     });
 
     const cartinha = document.querySelector('textarea').value;
-    const total = document.getElementById('valor-total').innerText;
+    const total = formatarMoeda(obterValorTotalNumerico());
     const telefone = configuracoes.telefoneWhatsApp;
 
     let texto = `Olá! Montei uma Cesta Personalizada no site:\n\n`;
-    texto += ` *Recipiente:* ${nomeRecipiente}\n`;
-    texto += ` *Itens:*\n${listaItens.join('\n')}\n\n`;
+    texto += `🧺 *Recipiente:* ${nomeRecipiente}\n`;
+    texto += `🍫 *Itens:*\n${listaItens.join('\n')}\n\n`;
 
     if (cartinha.trim() !== "") {
-        texto += ` *Cartinha:* "${cartinha}"\n\n`;
+        texto += `💌 *Cartinha:* "${cartinha}"\n\n`;
     }
 
-    texto += ` *Total da Encomenda:* ${total}\n`;
-    texto += `*(Valor final já inclui taxa de serviço, montagem e decoração)*`;
+    texto += `💰 *Total da Encomenda:* ${total}\n`;
+    texto += `*(Valor final já inclui montagem, embalagem e decoração)*`;
 
     window.open(`https://wa.me/${telefone}?text=${encodeURIComponent(texto)}`, '_blank');
 }

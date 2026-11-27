@@ -520,3 +520,152 @@ textarea:focus { outline: none; border-color: var(--vinho); background: var(--br
 /* entrada suave dos cartões ao filtrar */
 .card-elegante { animation: entrarCard .5s ease both; }
 @keyframes entrarCard { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* ==========================================
+   BARRA COMPACTA E MODAL DE RESUMO
+========================================== */
+.barra-compacta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 18px;
+}
+.resumo-valores-limpo {
+    display: flex;
+    flex-direction: column;
+}
+.resumo-valores-limpo span {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--texto-suave);
+}
+.resumo-valores-limpo strong {
+    font-family: var(--fonte-titulos);
+    font-size: 1.05rem;
+    color: var(--vinho);
+}
+.btn-finalizar-montagem {
+    border: none;
+    white-space: nowrap;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: rgba(58, 42, 44, 0.65);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+.modal-box {
+    position: relative;
+    background: var(--branco);
+    width: 100%;
+    max-width: 500px;
+    max-height: 88vh;
+    overflow-y: auto;
+    border-radius: var(--raio);
+    padding: 32px 24px 26px;
+    box-shadow: 0 24px 60px rgba(138, 21, 37, 0.28);
+    animation: entrarCard 0.3s ease;
+}
+.modal-fechar {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: var(--rosa);
+    color: var(--vinho);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.modal-fechar:hover {
+    background: var(--vinho);
+    color: var(--branco);
+}
+.modal-titulo {
+    font-family: var(--fonte-titulos);
+    font-size: 1.85rem;
+    color: var(--vinho);
+    margin-bottom: 18px;
+}
+.modal-titulo em {
+    font-weight: 400;
+    font-style: italic;
+}
+.resumo-lista {
+    background: var(--bege);
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    font-size: 0.88rem;
+}
+.resumo-bloco + .resumo-bloco,
+.resumo-cartinha {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--rosa-forte);
+}
+.resumo-bloco strong,
+.resumo-cartinha strong {
+    display: block;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--vinho);
+    margin-bottom: 4px;
+}
+.resumo-bloco ul {
+    padding-left: 18px;
+    color: var(--texto);
+}
+.resumo-bloco li {
+    margin-bottom: 2px;
+}
+.resumo-cartinha p {
+    font-style: italic;
+    color: var(--texto-suave);
+}
+.resumo-total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--rosa);
+    padding: 14px 18px;
+    border-radius: 16px;
+    margin-bottom: 8px;
+}
+.resumo-total-box span {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--texto);
+}
+.resumo-total-box strong {
+    font-family: var(--fonte-titulos);
+    font-size: 1.65rem;
+    color: var(--vinho);
+}
+.resumo-obs {
+    font-size: 0.74rem;
+    color: var(--texto-suave);
+    text-align: center;
+    margin-bottom: 18px;
+}
+.modal-acoes {
+    display: grid;
+    gap: 10px;
+}
+.modal-acoes .btn-contorno {
+    text-align: center;
+    background: transparent;
+}
