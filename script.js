@@ -146,7 +146,7 @@ const catalogoCestasProntas = [
         nome: "Cesta felicidade",
         categoria: "natal",
         precoBase: 135.00,
-descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, M&M's, barra Nutella B-ready, cookies e chocolates variados.",
+        descricao: "Cesta com mini Chocottone, barra Nutella B-ready, cookies, Nutelala 140g e Batata Pringles.",
         imagem: "fotos/natal7.png"
     },
     {
@@ -154,7 +154,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Cesta harmonia",
         categoria: "natal",
         precoBase: 125.00,
-        descricao: "Cesta contendo mini Chocottone Bauducco, cookie e bolinho duplo chocolate Bauducco, uma cerveja Budweiser em lata e bombons Ouro Branco.",
+        descricao: "Cesta contendo mini Chocottone, cookie, bolinho, uma cerveja Long Neck, Bolacha e bombons Ouro Branco.",
         imagem: "fotos/natal8.png"
     },
     {
@@ -162,7 +162,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Cesta celebração",
         categoria: "natal",
         precoBase: 210.00,
-        descricao: "Cesta elegante com vinho Concha y Toro Reservado, Chocottone Bauducco, caixa de Ferrero Rocher, barra Talento Artesão e mix de aperitivos.",
+        descricao: "Cesta elegante com vinho, Chocottone, caixa de Ferrero Rocher (8 unid), barra Talento, Taça de vinho e mix de amendoins.",
         imagem: "fotos/natal9.png"
     },
     {
@@ -170,7 +170,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Cesta nobreza",
         categoria: "natal",
         precoBase: 200.00,
-        descricao: "Cesta farta com caixa Amandita, caixa de bombons Lacta Favoritos, KitKat, wafer Roll, barras de chocolate Lacta e diversos bombons soltos.",
+        descricao: "Cesta farta com caixa de bombons, KitKat, barras de chocolate, Espumante e Duas Taças.",
         imagem: "fotos/natal10.png"
     },
     {
@@ -178,7 +178,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Cesta Snack Time",
         categoria: "romantica",
         precoBase: 175.00,
-        descricao: "Cesta em caixa preta com laço contendo batata Pringles Original, salgadinho Doritos Queijo Nacho, pote de Nutella, chocolates KitKat e Snickers.",
+        descricao: "Cesta contendo batata Pringles, salgadinho Doritos, Nutella 140g, chocolates KitKat e M&Ms e Urso de Pelúcia.",
         imagem: "fotos/namorados6.png"
     },
     {
@@ -186,7 +186,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Cesta Mix de Sabores",
         categoria: "romantica",
         precoBase: 175.00,
-        descricao: "Cesta em caixa preta com laço composta por salgadinho Doritos Queijo Nacho, batata Pringles Original, refrigerante Coca-Cola em lata, barra Galak e um pote de Nutella.",
+        descricao: "Cesta decorada composta por salgadinho Doritos, batata Pringles, refrigerante em lata, Barras de chocolate, Caixa de Bombons e um pote de Nutella 140g.",
         imagem: "fotos/namorados7.png"
     },
     {
@@ -194,7 +194,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Cesta Ouro e Chocolate",
         categoria: "romantica",
         precoBase: 180.00,
-        descricao: "Cesta decorada com rosa vermelha contendo caixa de Ferrero Rocher, caixas de Bis, barras de chocolate Crunch e Lacta, chocolates Trento e diversos bombons Ouro Branco",
+        descricao: "Cesta decorada contendo caixa de Ferrero Rocher (8 unid), caixa de Bis, barras de chocolate, Bombons sortidos e Flor Kalanchoe",
         imagem: "fotos/namorados8.png"
     },
     {
@@ -202,7 +202,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Balde Petisco Heineken",
         categoria: "diadospais",
         precoBase: 150.00,
-        descricao: "Balde da marca Heineken recheado com 4 cervejas Heineken long neck, salgadinho Torcida Pimenta Mexicana, amendoim Pettiz, biscoitos salgados Elma Chips e chocolates Montevergine e Nestlé.",
+        descricao: "Balde de cerveja recheado com 3 cervejas Heineken long neck, salgadinho Torcida, amendoim, salgados Pingo de Ouro Elma Chips, Canudos de chocolat e KitKats.",
         imagem: "fotos/diadospais1.png"
     },
     {
@@ -210,7 +210,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Balde Budweiser & KitKat",
         categoria: "diadospais",
         precoBase: 120.00,
-        descricao: "Balde da marca Budweiser acompanhado de 3 cervejas Budweiser long neck, petiscos e chocolates KitKat Nestlé.",
+        descricao: "Balde decorado acompanhado de 2 cervejas Budweiser long neck, amendoim e chocolates KitKat Nestlé.",
         imagem: "fotos/diadospais2.png"
     },
     {
@@ -218,7 +218,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Cesta Doce & Nutella",
         categoria: "diadospais",
         precoBase: 150.00,
-        descricao: "Cesta temática com pote de Nutella, bombons Ferrero Rocher e chocolates Talento.",
+        descricao: "Cesta temática com Balão de Coração recheada com pote de Nutella 140g, bombons Ferrero Rocher, chocolates Talento, KitKat e Bis.",
         imagem: "fotos/diadospais3.png"
     },
     {
@@ -226,15 +226,15 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Cesta Clássicos & Cookies",
         categoria: "diadospais",
         precoBase: 175.00,
-        descricao: "Cesta recheada com cookies Bauducco, chocolates Talento, barras Prestígio, chocolates Lacta e petiscos.",
+        descricao: "Cesta decorada com Balão de coração e Urso de Pelúcia recheada com cookies, caixa de bombons, Barras de chocolate, Caixa de Bis e Bolachas.",
         imagem: "fotos/diadospais4.png"
     },
     {
         id: 27,
-        nome: "Balde Premium Heineken",
+        nome: "Caixa Heineken",
         categoria: "diadospais",
         precoBase: 180.00,
-        descricao: "Balde Heineken completo contendo cervejas Heineken long neck, batata Pringles Original e petiscos defumados.",
+        descricao: "Caixa contendo 3 cervejas Heineken long neck, batata Pringles, KitKat, Salame, petiscos e amendoim.",
         imagem: "fotos/diadospais5.png"
     },
     {
@@ -242,7 +242,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Cesta Chocolates Variados",
         categoria: "diadospais",
         precoBase: 180.00,
-        descricao: "Cesta com pote de Nutella, chocolates Montevergine de avelã, barras KitKat e chocolates Nestlé.",
+        descricao: "Cesta com Urso de Pelúcia, chocolates kitkat, caixa de Ferrero Rocher (8 unid) barras de chocolate e Bombons",
         imagem: "fotos/diadospais6.png"
     },
     {
@@ -250,23 +250,22 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Cesta Especial Avelã & Nutella",
         categoria: "diadospais",
         precoBase: 170.00,
-        descricao: "Cesta com ursinho de pelúcia com coração, batata Lay's, barras de chocolate Diamante Negro e Lacta ao Leite, caixas de Bis e variados pacotes de balas Fini.",
-        imagem: "fotos/diadospais7.png"
+        descricao: "Cesta com pelúcia de coração, Nutella 140g, Trufas, KitKats e caixa Ferrero Rocher (8unid)",
     },
     {
         id: 30,
         nome: "Cesta Vinho & Ferrero",
         categoria: "diadospais",
         precoBase: 200.00,
-        descricao: "Cesta sofisticada contendo garrafa de vinho tinto Bella Vista, caixa de bombons Ferrero Rocher e palitinhos salgados caseiros Marquez.",
+        descricao: "Cesta sofisticada contendo garrafa de vinho, caixa de bombons Ferrero Rocher, Duas Taças de Vinho, e Petiscos.",
         imagem: "fotos/diadospais8.png"
     },
     {
         id: 31,
-        nome: "Balde Budweiser & Ouro Branco",
+        nome: "Caixa Budweiser & Ouro Branco",
         categoria: "diadospais",
         precoBase: 100.00,
-        descricao: "Balde Budweiser contendo cervejas Budweiser long neck e diversos bombons Ouro Branco Lacta.",
+        descricao: "Caixa Budweiser contendo 2 cervejas Budweiser long neck, uma caneca de cerveja e diversos bombons Ouro Branco Lacta.",
         imagem: "fotos/diadospais9.png"
     },
     {
@@ -274,7 +273,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Cesta Super Mix de Guloseimas",
         categoria: "diadospais",
         precoBase: 180.00,
-        descricao: "Cesta decorada com placa 'Eu te Amo' contendo batata Ruffles, caixas de Bis Lacta, barras de chocolate ao leite Lacta, KitKat Morango, Chokito, Stikadinho e bombons Sonho de Valsa.",
+        descricao: "Cesta decorada com urso de pelúcia contendo batata Ruffles, caixas de Bis, barras de chocolate, KitKat e diversos chocolates sortidos .",
         imagem: "fotos/diadospais10.png"
     },
     {
@@ -282,7 +281,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Kit Torcedor (Times)",
         categoria: "diadospais",
         precoBase: 115.00,
-        descricao: "Kit personalizado com o escudo do time (São Paulo, Palmeiras, Corinthians, entre outros), contendo caneca ou copo do clube, refrigerantes (Coca-Cola e Guaraná Antarctica Zero), amendoim Pettiz, chocolate Snickers e barra Talento.",
+        descricao: "Kit personalizado com o escudo do time (São Paulo, Palmeiras, Corinthians, entre outros), contendo balão de coração, refrigerante lata, amendoim ou Batat Pringles e chocolates.",
         imagem: "fotos/diadospais11.png"
     },
     {
@@ -290,7 +289,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Cesta Despertar",
         categoria: "cafe",
         precoBase: 165.00,
-        descricao: "Cesta de vime decorada e balão metalizado de coração 'Parabéns', acompanhada de vasinho de flor kalanchoe amarela, pães frescos embalados, bandeja de frios (queijo e presunto fatiados), bebida láctea Alpino, suco de uva em caixinha, caixas de Bis, biscoitos e frutas frescas (maçã e uvas roxas).",
+        descricao: "Cesta de vime decorada e balão metalizado de coração 'Parabéns', acompanhada de vasinho de flor kalanchoe amarela, pães frescos embalados, bandeja de frios (queijo e presunto fatiados), bebida láctea Alpino, Cockies, biscoitos e frutas frescas.",
         imagem: "fotos/1.png"
     },
     {
@@ -298,7 +297,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Cesta Bom Dia Meu Amor",
         categoria: "cafe",
         precoBase: 160.00,
-        descricao: "Cesta decorada com laços e balão metalizado de coração 'Eu te amo', composta por pães frescos, biscoitos caseiros, bandeja de frios, pote de creme doce, suco de laranja, bebida láctea Friminho de morango, achocolatado Nescau, chocolates e frutas.",
+        descricao: "Cesta decorada com laços e balão metalizado de coração 'Eu te amo', composta por pães frescos, biscoitos caseiros, bandeja de frios, suco de laranja, achocolatado, chocolates e frutas.",
         imagem: "fotos/2.png"
     },
     {
@@ -306,7 +305,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Cesta Encanto de Orquídea",
         categoria: "cafe",
         precoBase: 200.00,
-        descricao: "Cesta decorada com laços azul e dourado e uma orquídea branca natural, contendo pães doces trançados, bandeja de frios (queijo e presunto), caixa de brigadeiros, suco de uva Maguary, bebida láctea, biscoitos e frutas frescas",
+        descricao: "Cesta decorada com uma orquídea natural, contendo pães doces, bandeja de frios (queijo e presunto), suco de caixinha, achocolatado, Caixa de Trufas, biscoitos e frutas frescas",
         imagem: "fotos/3.png"
     },
     {
@@ -314,7 +313,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Cesta Doce Manhã",
         categoria: "cafe",
         precoBase: 140.00,
-        descricao: "Cesta decorada com papel de seda, laço e vasinho de flores naturais, recheada com bolo caseiro de chocolate com cobertura, bandeja de frios (queijo e presunto), suco de laranja natural e bolinho.",
+        descricao: "Cesta decorada com papel de seda, laço e vasinho de flores Kalanchoe, recheada com bolo caseiro de chocolate, bandeja de frios (queijo e presunto), suco de laranja natural e bolinho.",
         imagem: "fotos/4.png"
     },
     {
@@ -322,7 +321,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Cesta Café Completo & Guloseimas",
         categoria: "cafe",
         precoBase: 180.00,
-        descricao: "Cesta decorada com laço contendo caneca com sachê de cappuccino, pão doce trançado, pão de forma, bandeja de frios (queijo e presunto), pote de Nutella, achocolatado, suco de uva, bolinho, caixa de bombons, barra de chocolate e salgadinho.",
+        descricao: "Cesta decorada com laço contendo caneca com sachê de cappuccino, pão doce trançado, pão de forma, bandeja de frios (queijo e presunto), pote de Nutella 140g, achocolatado, suco de uva, bolinho, caixa de bombons, barra de chocolate e salgadinho.",
         imagem: "fotos/5.png"
     },
     {
@@ -330,7 +329,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Cesta Manhã Florida",
         categoria: "cafe",
         precoBase: 145.00,
-        descricao: "Cesta decorada com laço e vasinho de flor, composta por pães frescos, bolo caseiro, bandeja de frios, suco de laranja, achocolatado, suco em caixinha e frutas frescas.",
+        descricao: "Cesta decorada com laço e vasinho de flor Kalanchoe, composta por pães frescos, bolo caseiro, bandeja de frios, suco de laranja, achocolatado, suco em caixinha e frutas frescas.",
         imagem: "fotos/6.png"
     },
     {
@@ -346,7 +345,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Cesta Bom Dia",
         categoria: "cafe",
         precoBase: 165.00,
-        descricao: "Cesta decorada com laço e cachorrinho de pelúcia, contendo pães frescos, requeijão cremoso, bebida láctea, suco de laranja, chocolates e frutas frescas.",
+        descricao: "Cesta decorada com laço e cachorrinho de pelúcia, contendo pães frescos, requeijão cremoso, bebida láctea, suco de laranja, chocolates, frutas frescas e frios.",
         imagem: "fotos/8.png"
     },
     {
@@ -354,7 +353,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Bandeja Café da Manhã Duplo",
         categoria: "cafe",
         precoBase: 190.00,
-        descricao: "Bandeja de madeira contendo sucos de laranja, iogurtes gregos, biscoitos artesanais embalados, rocambole recheado, doce cremoso no pote com granulado, pão de mel embalado, barras de chocolate, bombons e frutas frescas",
+        descricao: "Bandeja de madeira contendo sucos de laranja, iogurtes, biscoitos artesanais embalados, bolo de pote, barras de chocolate, bombons e frutas frescas",
         imagem: "fotos/9.png"
     },
     {
@@ -362,7 +361,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Festa na caixa",
         categoria: "aniversario",
         precoBase: 190.00,
-        descricao: "Caixa decorada com laços, balão metalizado em formato de estrela personalizado e placa 'Parabéns', contendo mini bolo de chocolate com granulado e vela, brigadeiros tradicionais, bombons, salgadinhos variados, biscoitos recheados e refrigerante em lata.",
+        descricao: "Caixa decorada com laços, balão personalizado, contendo mini bolo de chocolate, docinhos tradicionais, bombons ferrero rocher, salgadinhos de festa variados, biscoitos recheados e refrigerante em lata.",
         imagem: "fotos/aniversario1.png"
     },
     {
@@ -370,7 +369,7 @@ descricao: "Cesta com plaquinha de MDF 'Feliz Natal', mini Chocottone Bauducco, 
         nome: "Festa na Caixa Feliz Aniversário",
         categoria: "aniversario",
         precoBase: 150.00,
-        descricao: "Caixa decorada contendo mini bolo confeitado com cobertura cremosa, morangos frescos e topo temático 'Feliz Aniversário!', salgadinhos fritos variados, docinhos (brigadeiros e beijinhos) e refrigerante em lata.",
+        descricao: "Caixa decorada contendo mini bolo, salgadinhos fritos variados, docinhos tradicionais e refrigerante em lata.",
         imagem: "fotos/aniversario2.png"
     },
     
